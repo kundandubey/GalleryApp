@@ -1,0 +1,30 @@
+name: BasicGalleryApp
+options:
+  bundleIdPrefix: com.example
+settings:
+  SWIFT_VERSION: 5.9
+  IPHONEOS_DEPLOYMENT_TARGET: 17.0
+packages:
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    from: 7.1.0
+targets:
+  BasicGalleryApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: GalleryApp
+    resources:
+      - path: GalleryApp/Resources
+      - path: GalleryApp/Resources/Assets.xcassets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.BasicGalleryApp
+        INFOPLIST_FILE: GalleryApp/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""
+    dependencies:
+      - package: GoogleSignIn
+        product: GoogleSignIn
